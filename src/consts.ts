@@ -33,6 +33,7 @@ export const NAV = [
   { href: '/', label: 'Trang chủ' },
   { href: '/blog/', label: 'Blog' },
   { href: '/categories/', label: 'Chủ đề' },
+  { href: '/phong-van-qa-qc/', label: 'Phỏng vấn QA' },
   { href: '/posts/about-me/', label: 'About Me' },
 ] as const;
 
