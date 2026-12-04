@@ -215,8 +215,14 @@ Xem tiến độ build ở https://dash.cloudflare.com → **Workers & Pages** �
 Nếu cần tạo lại project (hoặc kiểm tra lại cấu hình hiện tại):
 
 - Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
 - Deploy / output directory: `dist`
 - Không cần biến môi trường nào
+
+`wrangler.jsonc` khai báo Worker `kclearncode` và static assets trong `dist/`.
+Giữ file này trong Git để Wrangler triển khai bản static đã build, không tự chạy
+`astro add cloudflare` và chuyển dự án sang adapter không cần thiết khi deploy.
+`compatibility_date` được cố định ở phiên bản runtime đã hỗ trợ; không tự đổi theo ngày build.
 
 ### ⚠️ Nếu đổi tên miền
 
