@@ -9,9 +9,17 @@ const { document } = window;
 window.HTMLElement.prototype.scrollIntoView = function () {};
 const groups = [...document.querySelectorAll('.question-group')];
 const questions = [...document.querySelectorAll('.question')];
-assert.equal(groups.length, 9);
-assert.equal(questions.length, 78);
-assert.deepEqual(questions.map(q => q.id), Array.from({ length: 78 }, (_, i) => `cau-${i + 1}`));
+assert.equal(groups.length, 16);
+assert.equal(questions.length, 120);
+assert.deepEqual(questions.map(q => q.id), Array.from({ length: 120 }, (_, i) => `cau-${i + 1}`));
+assert.equal(new Set(questions.map(q => q.querySelector('h3').textContent.replace(/^\d+\.\s*/, '').trim())).size, questions.length, 'No duplicate question titles');
+assert.equal(document.querySelectorAll('.related-questions').length, 6);
+for (const link of document.querySelectorAll('.related-questions a')) {
+  assert.ok(document.querySelector(link.hash), `Related question exists: ${link.hash}`);
+  assert.ok(link.textContent.includes(document.querySelector(`${link.hash} h3`).textContent.replace(/^\d+\.\s*/, '').trim()));
+}
+assert.ok(document.title.includes('120'));
+assert.ok(document.querySelector('.intro').textContent.includes('16'));
 assert.ok(questions.every(q => {
   const points = [...q.querySelectorAll('.answer-points > li')];
   return points.length >= 4 && points.every(point => point.textContent.trim().length > 20);
@@ -28,6 +36,7 @@ assert.ok(groups.every(g => !g.open));
 const input = document.querySelector('#question-search');
 function search(value) { input.value = value; input.dispatchEvent(new window.Event('input')); }
 search('dong goi');
+assert.ok(document.querySelector('#search-status').textContent.includes('/ 120'));
 assert.ok(!document.querySelector('#cau-19').hidden, 'Vietnamese search should ignore diacritics');
 assert.ok(groups.filter(g => !g.hidden).every(g => g.open));
 search('zzzz-no-matching-question');
@@ -83,5 +92,16 @@ mockGroupPositions(8);
 window.dispatchEvent(new window.Event('resize'));
 await nextFrame();
 assert.equal(picker.value, 'chu-de-9', 'Resize recalculates current topic');
+search('shadow dom');
+assert.equal(document.querySelector('#cau-85').hidden, false, 'New company answer is searchable');
+search('');
+window.location.hash = '#cau-119';
+window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+assert.ok(groups[15].open, 'Deep link opens project notes');
+assert.equal(picker.value, 'chu-de-16');
+mockGroupPositions(15);
+window.dispatchEvent(new window.Event('scroll'));
+await nextFrame();
+assert.equal(document.querySelector('.topic-nav [aria-current="location"]').hash, '#chu-de-16');
 window.close();
-console.log('Interview page: 78 answers, 9 groups, search, empty state, reset, accordion, deep links and navigation passed.');
+console.log('Interview page: 120 answers, 16 groups, cross-references, search, reset, accordion, deep links and navigation passed.');

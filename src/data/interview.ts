@@ -1,3 +1,5 @@
+import { interviewAdditions } from './interview-additions';
+
 export const interviewGroups = [
   { title: "I. Kiến thức kiểm thử phần mềm", items: [
     ["Bug Life Cycle là gì?", [
@@ -236,7 +238,7 @@ export const interviewGroups = [
     ]],
   ] },
   { title: "V. Automation Testing Framework", items: [
-    ["Bạn sẽ xây dựng một dự án Automation Testing từ đầu như thế nào?", [
+    ["Bạn sẽ xây dựng một dự án Automation Testing từ đầu như thế nào? (Chiến lược triển khai)", [
       "Khảo sát sản phẩm/đội: luồng quan trọng, kiến trúc, release cadence, môi trường và khả năng bảo trì của người tham gia.",
       "Chọn phạm vi: ưu tiên smoke/regression lặp nhiều, nghiệp vụ ổn định, dữ liệu và expected result rõ; chưa tự động hóa mọi thứ.",
       "Đặt mục tiêu đo được: ví dụ smoke phản hồi trong 10 phút, ưu tiên coverage luồng thanh toán; thống nhất ngân sách và owner.",
@@ -244,7 +246,7 @@ export const interviewGroups = [
       "Triển khai từng bước: framework tối thiểu → smoke suite → CI/report → mở rộng theo rủi ro.",
       "Duy trì: code review, hướng dẫn viết test, triage lỗi, đo flaky rate/chi phí bảo trì và cập nhật backlog automation.",
     ]],
-    ["Các bước xây dựng Automation Framework từ đầu là gì?", [
+    ["Các bước xây dựng Automation Framework từ đầu là gì? (Thiết kế kỹ thuật)", [
       "Khởi tạo repo, build tool và dependency có version; thống nhất coding convention và cách chạy local/CI.",
       "Thiết kế lớp: test, page/component, API client, fixture/data, config và reporting; không đưa mọi logic vào BaseTest.",
       "Xây vòng đời: tạo driver/client, chuẩn bị dữ liệu, teardown/cleanup kể cả khi test fail; mỗi test độc lập.",
@@ -621,4 +623,5 @@ export const interviewGroups = [
       "An toàn vẫn do hệ thống triển khai: xác thực, phân quyền, kiểm tra tham số, giới hạn tool và xử lý output không tin cậy.",
     ]],
   ] },
+  ...interviewAdditions,
 ] satisfies { title: string; items: [string, string[]][] }[];
