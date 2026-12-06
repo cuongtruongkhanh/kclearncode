@@ -6,6 +6,7 @@ export const companyReferences: Record<string, number[]> = {
   'XIII. Phỏng vấn Positive Thinking': [16, 24],
   'XIV. Phỏng vấn Globant': [17, 31, 33, 35, 39, 40, 41],
   'XV. Phỏng vấn NAB': [35, 37, 90],
+  'XVII. Phỏng vấn LINE': [2, 4, 9, 10, 92],
 };
 
 export const additionalSources: Record<string, { title: string; url: string }> = {
