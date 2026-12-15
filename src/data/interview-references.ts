@@ -1,12 +1,12 @@
 // Các câu chung chỉ có một bản trả lời; mục công ty dẫn đến câu gốc.
 export const companyReferences: Record<string, number[]> = {
-  'X. Phỏng vấn Fsoft - IVS': [25, 26, 31, 32, 33],
-  'XI. Phỏng vấn Niteco': [18, 19, 20, 21, 22, 23, 24, 31, 33, 39, 82, 96],
-  'XII. Phỏng vấn Bosch': [4, 18, 24, 29, 31, 32, 81, 88, 102, 119],
-  'XIII. Phỏng vấn Positive Thinking': [16, 24],
-  'XIV. Phỏng vấn Globant': [17, 31, 33, 35, 39, 40, 41],
-  'XV. Phỏng vấn NAB': [35, 37, 90],
-  'XVII. Phỏng vấn LINE': [2, 4, 9, 10, 92],
+  'X. Phỏng vấn Fsoft - IVS': [26, 27, 32, 33, 34],
+  'XI. Phỏng vấn Niteco': [19, 20, 21, 22, 23, 24, 25, 32, 34, 40, 83, 97],
+  'XII. Phỏng vấn Bosch': [4, 19, 25, 30, 32, 33, 82, 89, 103, 120],
+  'XIII. Phỏng vấn Positive Thinking': [17, 25],
+  'XIV. Phỏng vấn Globant': [18, 32, 34, 36, 40, 41, 42],
+  'XV. Phỏng vấn NAB': [36, 38, 91],
+  'XVII. Phỏng vấn LINE': [2, 4, 9, 10, 93],
 };
 
 export const additionalSources: Record<string, { title: string; url: string }> = {

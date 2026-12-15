@@ -2,12 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { interviewGroups } from '../data/interview';
 import { companyReferences, additionalSources } from '../data/interview-references';
+import { interviewTables } from '../data/interview-tables';
 
 let questionNumber = 0;
 const groups = interviewGroups.map((group, index) => ({
   ...group,
   id: `chu-de-${index + 1}`,
-  questions: group.items.map(([question, answer]) => ({ id: ++questionNumber, question, answer })),
+  questions: group.items.map(([question, answer]) => ({ id: ++questionNumber, question, answer, tableAnswer: interviewTables[question] })),
 }));
 const allQuestions = groups.flatMap(group => group.questions);
 ---
@@ -16,7 +17,7 @@ const allQuestions = groups.flatMap(group => group.questions);
   <header class="interview-header" id="interview-top" tabindex="-1">
     <p class="eyebrow">SỔ TAY PHỎNG VẤN · QA / QC</p>
     <h1>Hiểu ý chính.<br />Tự tin trả lời.</h1>
-    <p class="intro">{questionNumber} câu hỏi phỏng vấn QA/QC, chia thành {groups.length} mục. Ôn theo chủ đề, công ty và ghi chú khi làm dự án; câu trả lời bằng gạch đầu dòng để dễ nhớ.</p>
+    <p class="intro">{questionNumber} câu hỏi phỏng vấn QA/QC, chia thành {groups.length} mục. Câu trả lời kết hợp giải thích ngắn, bảng so sánh và ví dụ thực tế để dễ hiểu, dễ đối chiếu khi ôn tập.</p>
     <p class="study-note">Các mục công ty được biên soạn từ ghi chú phỏng vấn cá nhân, không phải bộ đề chính thức. Câu hỏi trùng được dẫn về câu đã có để bạn không phải đọc lại.</p>
     <p class="study-note">Gợi ý: trả lời ý chính trước, rồi bổ sung một ví dụ từ dự án thực tế. Những câu về kinh nghiệm cá nhân là mẫu để bạn điều chỉnh.</p>
   </header>
@@ -55,26 +56,38 @@ const allQuestions = groups.flatMap(group => group.questions);
             <div class="group-content">
               {companyReferences[group.title] && <div class="related-questions">
                 <p>Cũng có trong ghi chú công ty này — đọc tại câu đã có:</p>
-                <ul>{companyReferences[group.title].map(id => {
+                <div class="related-links">{companyReferences[group.title].map(id => {
                   const related = allQuestions.find(question => question.id === id)!;
-                  return <li><a href={`#cau-${id}`}>Câu {id}: {related.question}</a></li>;
-                })}</ul>
+                  return <p><a href={`#cau-${id}`}>Câu {id}: {related.question}</a></p>;
+                })}</div>
               </div>}
               {group.questions.map(item => (
                 <article class="question" id={`cau-${item.id}`}>
                   <h3><a href={`#cau-${item.id}`} aria-label={`Liên kết câu ${item.id}`}>{item.id}.</a> {item.question}</h3>
-                  <ul class="answer-points">
-                    {item.answer.map(point => <li>{point}</li>)}
-                  </ul>
+                  <div class="answer-prose">
+                    {item.tableAnswer ? <>
+                      <p>{item.tableAnswer.intro}</p>
+                      <div class="answer-table-scroll" role="region" aria-label={`Bảng: ${item.question}`} tabindex="0">
+                        <table>
+                          <caption>{item.question}</caption>
+                          <thead><tr>{item.tableAnswer.headers.map(header => <th scope="col">{header}</th>)}</tr></thead>
+                          <tbody>{item.tableAnswer.rows.map(([label, explanation, example]) => <tr>
+                            <th scope="row">{label}</th><td>{explanation}</td><td>{example}</td>
+                          </tr>)}</tbody>
+                        </table>
+                      </div>
+                      <p>{item.tableAnswer.note}</p>
+                    </> : item.answer.map(paragraph => <p>{paragraph}</p>)}
+                  </div>
                   {additionalSources[item.question] && <a class="source" href={additionalSources[item.question].url}>Tham khảo: {additionalSources[item.question].title}</a>}
-                  {item.id === 26 && <a class="source" href="https://www.selenium.dev/documentation/webdriver/waits/">Tham khảo: Selenium — Waiting strategies</a>}
-                  {item.id === 28 && <a class="source" href="https://www.selenium.dev/documentation/webdriver/interactions/navigation/">Tham khảo: Selenium — Browser navigation</a>}
-                  {item.id === 30 && <a class="source" href="https://www.w3.org/TR/1999/REC-xpath-19991116/#path-abbrev">Tham khảo: W3C — XPath location paths</a>}
-                  {item.id === 36 && <a class="source" href="https://testng.org/parameters.html">Tham khảo: TestNG — Parameters</a>}
-                  {item.id === 38 && <a class="source" href="https://www.jenkins.io/doc/pipeline/steps/credentials-binding/">Tham khảo: Jenkins — Credentials binding</a>}
-                  {item.id === 52 && <p class="source">Tham khảo: <a href="https://www.applitools.com/docs/autonomous/visual-ai">Applitools Visual AI</a> · <a href="https://www.promptfoo.dev/docs/guides/">Promptfoo evaluation</a> · <a href="https://docs.ragas.io/en/stable/">Ragas</a></p>}
-                  {item.id === 63 && <a class="source" href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Tham khảo: OpenAI — Evaluation best practices</a>}
-                  {item.id === 78 && <a class="source" href="https://modelcontextprotocol.io/docs/getting-started/intro">Tham khảo: Giới thiệu MCP</a>}
+                  {item.id === 27 && <a class="source" href="https://www.selenium.dev/documentation/webdriver/waits/">Tham khảo: Selenium — Waiting strategies</a>}
+                  {item.id === 29 && <a class="source" href="https://www.selenium.dev/documentation/webdriver/interactions/navigation/">Tham khảo: Selenium — Browser navigation</a>}
+                  {item.id === 31 && <a class="source" href="https://www.w3.org/TR/1999/REC-xpath-19991116/#path-abbrev">Tham khảo: W3C — XPath location paths</a>}
+                  {item.id === 37 && <a class="source" href="https://testng.org/parameters.html">Tham khảo: TestNG — Parameters</a>}
+                  {item.id === 39 && <a class="source" href="https://www.jenkins.io/doc/pipeline/steps/credentials-binding/">Tham khảo: Jenkins — Credentials binding</a>}
+                  {item.id === 53 && <p class="source">Tham khảo: <a href="https://www.applitools.com/docs/autonomous/visual-ai">Applitools Visual AI</a> · <a href="https://www.promptfoo.dev/docs/guides/">Promptfoo evaluation</a> · <a href="https://docs.ragas.io/en/stable/">Ragas</a></p>}
+                  {item.id === 64 && <a class="source" href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Tham khảo: OpenAI — Evaluation best practices</a>}
+                  {item.id === 79 && <a class="source" href="https://modelcontextprotocol.io/docs/getting-started/intro">Tham khảo: Giới thiệu MCP</a>}
                 </article>
               ))}
             </div>
@@ -205,8 +218,8 @@ const allQuestions = groups.flatMap(group => group.questions);
 <style>
   .related-questions { margin: 1.25rem 0; padding: 1rem; border-left: 3px solid var(--border); background: var(--bg-subtle); font-size: 0.9rem; }
   .related-questions p { margin: 0 0 0.5rem; }
-  .related-questions ul { margin: 0; padding-left: 1.25rem; }
-  .related-questions li + li { margin-top: 0.35rem; }
+  .related-links p { margin: 0; }
+  .related-links p + p { margin-top: 0.5rem; }
   .interview-header { max-width: 48rem; margin-bottom: 2.5rem; }
   .eyebrow { font: 0.875rem var(--font-mono); color: var(--accent-ink); letter-spacing: 0.06em; }
   h1 { font-size: clamp(2.25rem, 6vw, 3.75rem); line-height: 1.12; letter-spacing: -0.035em; margin: 1rem 0; }
@@ -246,9 +259,17 @@ const allQuestions = groups.flatMap(group => group.questions);
   .question h3 { font-size: 1.0625rem; line-height: 1.5; margin: 0 0 0.6rem; }
   .question h3 a { color: var(--accent-ink); text-decoration: none; }
   .question p { margin: 0; font-size: 1rem; line-height: 1.8; }
-  .answer-points { margin: 0; padding-left: 1.25rem; font-size: 1rem; line-height: 1.75; list-style-type: disc; }
-  .answer-points li + li { margin-top: 0.5rem; }
-  .answer-points li::marker { color: var(--accent-ink); }
+  .answer-prose { max-width: 75ch; }
+  .answer-prose p + p { margin-top: 0.85rem; }
+  .question-panel { min-width: 0; }
+  .answer-table-scroll { max-width: 100%; overflow-x: auto; margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .answer-table-scroll:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+  .answer-table-scroll table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.65; }
+  .answer-table-scroll caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .answer-table-scroll th, .answer-table-scroll td { padding: 0.8rem 0.9rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  .answer-table-scroll thead { background: var(--bg-subtle); }
+  .answer-table-scroll th[scope='row'] { width: 25%; font-weight: 600; }
+  .answer-table-scroll tbody tr:last-child > * { border-bottom: 0; }
   .source { display: inline-block; margin-top: 0.75rem; font-size: 0.875rem; }
   .closing-note { margin-top: 2rem; padding-bottom: 3rem; }
   [hidden] { display: none !important; }
