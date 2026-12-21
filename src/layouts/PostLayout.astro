@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import ReadingGuide from '../components/ReadingGuide.astro';
 import { categorySlug, formatDate, thumb } from '../consts';
 // Kích thước ảnh do scripts/thumbs.mjs ghi ra. Cần nó để đặt width/height cho ảnh hero —
 // ảnh ở đây hiện nguyên khung chứ không cắt 16:9 như ô mosaic, nên không suy được tỷ lệ
@@ -111,6 +112,8 @@ const heroSize = wideSizes[postId];
     )
   }
 </BaseLayout>
+
+<ReadingGuide />
 
 <script>
   // Hai bài game (guess-my-number, the-pig-game) được nhúng bằng iframe để CSS reset

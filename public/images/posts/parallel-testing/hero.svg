@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810">
+  <rect width="1440" height="810" fill="#2e3440"/>
+  <g font-family="Segoe UI, sans-serif">
+    <text x="90" y="100" fill="#88c0d0" font-size="23" letter-spacing="4">SELENIUM + TESTNG / PLAYWRIGHT</text>
+    <text x="90" y="190" fill="#eceff4" font-size="66" font-weight="700">Parallel testing</text>
+    <text x="90" y="245" fill="#d8dee9" font-size="26">Independent tests. Concurrent execution.</text>
+    <g font-size="23" fill="#d8dee9">
+      <text x="90" y="354">Sequential</text>
+      <text x="90" y="492">Worker 1</text>
+      <text x="90" y="584">Worker 2</text>
+    </g>
+    <g stroke="#4c566a" stroke-width="1" stroke-dasharray="5 8">
+      <path d="M300 300V650M540 300V650M700 300V650M860 300V650M1260 300V650"/>
+    </g>
+    <g>
+      <rect x="300" y="314" width="400" height="62" rx="5" fill="#88c0d0"/>
+      <rect x="700" y="314" width="240" height="62" rx="5" fill="#a3be8c"/>
+      <rect x="940" y="314" width="320" height="62" rx="5" fill="#ebcb8b"/>
+      <rect x="300" y="452" width="400" height="62" rx="5" fill="#88c0d0"/>
+      <rect x="300" y="544" width="240" height="62" rx="5" fill="#a3be8c"/>
+      <rect x="540" y="544" width="320" height="62" rx="5" fill="#ebcb8b"/>
+    </g>
+    <g fill="#2e3440" font-size="24" font-weight="600" text-anchor="middle">
+      <text x="500" y="354">Login · 5s</text><text x="820" y="354">Search · 3s</text><text x="1100" y="354">Cart · 4s</text>
+      <text x="500" y="492">Login · 5s</text><text x="420" y="584">Search · 3s</text><text x="700" y="584">Cart · 4s</text>
+    </g>
+    <g fill="#d8dee9" font-family="Consolas, monospace" font-size="22" text-anchor="middle">
+      <text x="300" y="680">0s</text><text x="540" y="680">3s</text><text x="700" y="680">5s</text><text x="860" y="680">7s</text><text x="1260" y="680">12s</text>
+    </g>
+    <text x="90" y="755" fill="#a7b2c6" font-size="20">Illustrative timing · Actual results depend on test independence and available resources.</text>
+  </g>
+</svg>

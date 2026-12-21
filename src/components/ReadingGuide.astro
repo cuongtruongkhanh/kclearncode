@@ -1,0 +1,95 @@
+<!-- Progressive enhancement for articles that opt in with .reading-guide. -->
+<script>
+  for (const guide of document.querySelectorAll<HTMLElement>('.reading-guide')) {
+    const sections = guide.querySelectorAll<HTMLDetailsElement>('details[data-section]');
+    const controls = guide.querySelector<HTMLElement>('[data-section-controls]');
+    if (controls) controls.hidden = false;
+
+    guide.querySelector('[data-expand-all]')?.addEventListener('click', () => {
+      sections.forEach((section) => { section.open = true; });
+    });
+    guide.querySelector('[data-collapse-all]')?.addEventListener('click', () => {
+      sections.forEach((section) => { section.open = false; });
+    });
+
+    const reveal = (hash: string, focus = false) => {
+      let id: string;
+      try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+      const target = document.getElementById(id);
+      if (!target || !guide.contains(target)) return;
+      let current: HTMLElement | null = target;
+      while (current && current !== guide) {
+        if (current instanceof HTMLDetailsElement) current.open = true;
+        current = current.parentElement;
+      }
+      if (focus && target instanceof HTMLDetailsElement) {
+        target.querySelector('summary')?.focus({ preventScroll: true });
+      }
+      requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+    };
+
+    guide.addEventListener('click', (event) => {
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (link) reveal(link.hash, true);
+    });
+    addEventListener('hashchange', () => reveal(location.hash));
+    if (location.hash) reveal(location.hash);
+  }
+</script>
+
+<style is:global>
+  .reading-guide .reading-toc {
+    margin: 2rem 0;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-subtle);
+    border-left: 3px solid var(--accent-graphic);
+    border-radius: var(--radius);
+  }
+  .reading-guide .reading-toc h2 { margin: 0 0 .75rem; font-size: 1.2rem; }
+  .reading-guide .reading-toc ol { margin-bottom: 0; }
+  .reading-guide .reading-toc a { display: inline-block; padding: .2rem 0; }
+  .reading-guide [data-section-controls] { margin: 1rem 0; }
+  .reading-guide [data-section-controls]:not([hidden]) { display: flex; flex-wrap: wrap; gap: .65rem; }
+  .reading-guide button {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--accent-ink);
+    font: inherit;
+    font-size: .9rem;
+    padding: .6rem .9rem;
+    cursor: pointer;
+  }
+  .reading-guide button:hover { background: var(--bg-subtle); }
+  .reading-guide details[data-section] { border-top: 1px solid var(--border); scroll-margin-top: 6rem; }
+  .reading-guide details[data-section] > summary {
+    display: flex;
+    align-items: baseline;
+    gap: .8rem;
+    padding: 1.2rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .reading-guide details[data-section] > summary::-webkit-details-marker { display: none; }
+  .reading-guide details[data-section] > summary::before {
+    content: '';
+    flex: 0 0 .45rem;
+    width: .45rem;
+    height: .45rem;
+    border-right: 2px solid var(--accent-ink);
+    border-bottom: 2px solid var(--accent-ink);
+    transform: rotate(-45deg);
+    transition: transform .15s ease;
+  }
+  .reading-guide details[data-section][open] > summary::before { transform: rotate(45deg); }
+  .reading-guide details[data-section] > summary h2 { margin: 0; font-size: 1.3rem; line-height: 1.5; }
+  .reading-guide details[data-section] > :last-child:not(summary) { margin-bottom: 1.75rem; }
+  .reading-guide :is(summary, button, a):focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    .reading-guide details[data-section] > summary::before { transition: none; }
+  }
+  @media (max-width: 480px) {
+    .reading-guide .reading-toc { padding: 1rem; }
+    .reading-guide details[data-section] > summary h2 { font-size: 1.15rem; }
+  }
+</style>
